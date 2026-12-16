@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: |
+          rustc --version
+          cargo --version
+      - name: Testes (100% offline)
+        run: cargo test
+      - name: Demo, exemplo e gráfico byte a byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara205
+          ./bin/ara205 demo
+          ./bin/ara205 resumir exemplo/escuta.json
+          ./bin/ara205 grafico /tmp/ara205-grafico.svg
+          diff assets/grafico.svg /tmp/ara205-grafico.svg
